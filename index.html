@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leftover Lab – AI Kitchen Assistant</title>
+<style>
+:root{--green:#356b52;--green2:#6f9c7b;--pale:#eaf2e8;--cream:#fbfaf4;--ink:#24352c;--muted:#718078;--white:#fff;--line:#e2e9df;--orange:#e5a45b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px;color:var(--green);letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:22px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#53645a;padding:10px 12px;border-radius:12px;font-weight:650;cursor:pointer}nav button.active,nav button:hover{background:var(--pale);color:var(--green)}
+main{max-width:1120px;margin:0 auto;padding:34px 22px 60px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#eaf2e8,#f7f5e9);border-radius:28px;padding:46px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;overflow:hidden}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-2px;margin:12px 0 16px;color:#274b39}h2{font-size:29px;letter-spacing:-.8px;margin:0 0 8px}h3{margin:0 0 8px}.lead{font-size:17px;line-height:1.65;color:#5c6d62;max-width:560px}
+button,.btn{font:inherit}.primary{background:var(--green);color:#fff;border:0;border-radius:13px;padding:13px 18px;font-weight:750;cursor:pointer}.primary:hover{background:#28553f}.secondary{background:#fff;border:1px solid var(--line);color:var(--green);border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}
+.hero-art{font-size:115px;text-align:center;filter:drop-shadow(0 15px 14px #8aa38a55)}.slogan{font-weight:800;color:var(--green);margin-top:18px;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:24px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 22px #334d3910}.feature-icon{font-size:30px;margin-bottom:13px}.card p,.muted{color:var(--muted);line-height:1.55;font-size:14px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:6px 0 22px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.scanbox{border:2px dashed #bfd1c0;border-radius:18px;padding:30px;text-align:center;background:#f8fbf6}.scanbox .big{font-size:48px}.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;margin:7px 0 12px;color:var(--ink)}label{font-weight:700;font-size:13px;color:#526258}
+.item-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}.item-row:last-child{border:0}.tag{font-size:12px;font-weight:750;padding:5px 9px;border-radius:20px;background:var(--pale);color:var(--green)}.tag.warn{background:#fff0dd;color:#9b6328}.recipe{display:flex;gap:15px;align-items:center}.recipe-emoji{width:74px;height:74px;flex-shrink:0;background:var(--pale);border-radius:18px;display:grid;place-items:center;font-size:39px}.recipe .meta{font-size:12px;color:var(--muted);margin-top:5px}.step{padding:15px;border-radius:14px;background:#f7faf5;margin:10px 0;display:flex;gap:12px}.num{background:var(--green);color:white;border-radius:50%;width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;font-weight:800}.notice{padding:13px 15px;background:#fff5e8;border-radius:13px;color:#875c2b;font-size:14px;line-height:1.5}
+footer{text-align:center;color:#8a968e;padding:25px;font-size:13px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:30px}.hero-art{font-size:80px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}
+@media(max-width:460px){main{padding:22px 14px 45px}.grid{grid-template-columns:1fr 1fr}.card{padding:15px}.hero{padding:25px 20px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span class="logo">🥬</span> LEFTOVER LAB</div>
+  <nav id="nav">
+    <button class="active" data-page="home">Trang chủ</button><button data-page="scan">Nhận diện</button>
+    <button data-page="kitchen">Bếp của tôi</button><button data-page="recipes">Công thức</button>
+    <button data-page="guide">Hướng dẫn nấu</button><button data-page="saver">Food Saver</button>
+  </nav>
+</div></header>
+<main>
+<section class="page active" id="home">
+  <div class="hero"><div><div class="eyebrow">AI Kitchen Assistant</div><h1>What's in your kitchen today?</h1>
+    <p class="lead">Biến những nguyên liệu sẵn có thành món ăn ngon. Khám phá công thức phù hợp, nấu ăn dễ dàng và hạn chế lãng phí thực phẩm.</p>
+    <button class="primary" onclick="showPage('scan')">Bắt đầu nhận diện nguyên liệu →</button>
+    <div class="slogan">LESS WASTE. MORE TASTE.</div></div><div class="hero-art">🥗</div></div>
+  <div class="grid">
+    <div class="card"><div class="feature-icon">📷</div><h3>Scan Ingredients</h3><p>Nhận diện nguyên liệu từ hình ảnh (bản demo minh họa).</p></div>
+    <div class="card"><div class="feature-icon">🧺</div><h3>My Kitchen</h3><p>Lưu và quản lý những nguyên liệu đang có.</p></div>
+    <div class="card"><div class="feature-icon">🍳</div><h3>Smart Recipes</h3><p>Tìm món ăn phù hợp với nguyên liệu sẵn có.</p></div>
+    <div class="card"><div class="feature-icon">🌱</div><h3>Food Saver</h3><p>Ưu tiên sử dụng thực phẩm sắp hết hạn.</p></div>
+  </div>
+</section>
+<section class="page" id="scan">
+ <div class="section-head"><div><div class="eyebrow">01 / Scan</div><h2>Nhận diện nguyên liệu</h2><p class="muted">Tải ảnh lên để trải nghiệm giao diện nhận diện.</p></div></div>
+ <div class="two"><div class="panel"><div class="scanbox"><div class="big">📸</div><h3>Thêm ảnh nguyên liệu</h3><p class="muted">Chọn ảnh từ thiết bị của bạn</p><input class="field" type="file" id="photo" accept="image/*"><img id="preview" style="max-width:100%;max-height:180px;border-radius:12px;display:none;margin:10px auto"></div><button class="primary" style="margin-top:15px;width:100%" onclick="demoScan()">Thử nhận diện</button></div>
+ <div class="panel"><h3>Kết quả nhận diện</h3><div id="scanResult" class="muted">Kết quả minh họa sẽ xuất hiện tại đây.</div><div id="addArea"></div></div></div>
+ <p class="notice" style="margin-top:16px">Lưu ý: Đây là bản mô phỏng giao diện. Chức năng nhận diện AI thật cần kết nối mô hình Teachable Machine đã được huấn luyện.</p>
+</section>
+<section class="page" id="kitchen">
+ <div class="section-head"><div><div class="eyebrow">02 / My Kitchen</div><h2>Bếp của tôi</h2><p class="muted">Theo dõi những nguyên liệu bạn đang có.</p></div><span class="tag" id="count">3 nguyên liệu</span></div>
+ <div class="two"><div class="panel"><h3>Thêm nguyên liệu</h3><label>Tên nguyên liệu</label><input id="foodName" class="field" placeholder="Ví dụ: Cà chua"><label>Số lượng</label><input id="foodQty" class="field" placeholder="Ví dụ: 3 quả"><label>Ngày hết hạn (không bắt buộc)</label><input id="foodDate" class="field" type="date"><button class="primary" onclick="addFood()">+ Thêm vào bếp</button></div>
+ <div class="panel"><h3>Danh sách nguyên liệu</h3><div id="foodList"></div></div></div>
+</section>
+<section class="page" id="recipes">
+ <div class="section-head"><div><div class="eyebrow">03 / Smart Recipes</div><h2>Gợi ý món ăn</h2><p class="muted">Một vài gợi ý dựa trên nguyên liệu mẫu trong bản demo.</p></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+  <div class="card"><div class="recipe"><div class="recipe-emoji">🍅</div><div><h3>Trứng xào cà chua</h3><div class="meta">15 phút · Dễ · 2 người</div></div></div><p>Món ăn đơn giản, tận dụng cà chua và trứng.</p><span class="tag">Phù hợp nguyên liệu mẫu</span><p><button class="secondary" onclick="openGuide('egg')">Xem công thức</button></p></div>
+  <div class="card"><div class="recipe"><div class="recipe-emoji">🥕</div><div><h3>Súp cà rốt rau xanh</h3><div class="meta">25 phút · Dễ · 2 người</div></div></div><p>Món súp nhẹ nhàng với rau củ quen thuộc.</p><span class="tag">Gợi ý tiết kiệm</span><p><button class="secondary" onclick="openGuide('soup')">Xem công thức</button></p></div>
+ </div>
+ <p class="notice">Các món ăn và thời gian nấu trong đây là nội dung mẫu phục vụ trình diễn, không phải kết quả AI tự tạo.</p>
+</section>
+<section class="page" id="guide">
+ <div class="section-head"><div><div class="eyebrow">04 / Cooking Guide</div><h2>Hướng dẫn nấu ăn</h2><p class="muted">Làm theo từng bước để hoàn thành món ăn.</p></div></div>
+ <div class="panel"><div class="recipe"><div class="recipe-emoji" id="guideEmoji">🍅</div><div><h3 id="guideTitle">Trứng xào cà chua</h3><p class="muted" id="guideMeta">15 phút · 2 người</p></div></div><div id="steps"></div><div style="display:flex;gap:10px;justify-content:flex-end"><button class="secondary" onclick="stepMove(-1)">← Trước</button><button class="primary" onclick="stepMove(1)">Tiếp theo →</button></div><p class="muted" id="stepCount"></p></div>
+</section>
+<section class="page" id="saver">
+ <div class="section-head"><div><div class="eyebrow">05 / Food Saver</div><h2>Tiết kiệm thực phẩm</h2><p class="muted">Chủ động sử dụng và bảo quản nguyên liệu hợp lý.</p></div></div>
+ <div class="two"><div class="panel"><h3>⏰ Nhắc nhở hạn sử dụng</h3><div id="expiryList"></div></div><div class="panel"><h3>🌿 Mẹo bảo quản</h3><div class="item-row"><span>🥬 Rau lá</span><span class="muted">Bảo quản khô ráo trong ngăn mát.</span></div><div class="item-row"><span>🍅 Cà chua</span><span class="muted">Để nơi thoáng mát khi chưa chín.</span></div><div class="item-row"><span>🥚 Trứng</span><span class="muted">Giữ trong ngăn mát, tránh thay đổi nhiệt độ.</span></div></div></div>
+</section>
+</main><footer>LEFTOVER LAB · LESS WASTE. MORE TASTE. <br>Website prototype for school project · Demo version</footer>
+<script>
+const pages=['home','scan','kitchen','recipes','guide','saver'];
+function showPage(p){pages.forEach(x=>document.getElementById(x).classList.toggle('active',x===p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='kitchen')renderFoods();if(p==='saver')renderExpiry();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+let foods=[{name:'Cà chua',qty:'3 quả',date:''},{name:'Trứng',qty:'4 quả',date:''},{name:'Cải bó xôi',qty:'1 bó',date:''}];
+function renderFoods(){document.getElementById('foodList').innerHTML=foods.length?foods.map((f,i)=>`<div class="item-row"><div><b>${esc(f.name)}</b><div class="muted">${esc(f.qty)} ${f.date?' · HSD: '+esc(f.date):''}</div></div><button class="secondary" onclick="removeFood(${i})">Xóa</button></div>`).join(''):'<p class="muted">Chưa có nguyên liệu nào.</p>';document.getElementById('count').textContent=foods.length+' nguyên liệu';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addFood(){let n=document.getElementById('foodName').value.trim(),q=document.getElementById('foodQty').value.trim()||'Chưa rõ số lượng',d=document.getElementById('foodDate').value;if(!n){alert('Hãy nhập tên nguyên liệu nhé!');return;}foods.push({name:n,qty:q,date:d});document.getElementById('foodName').value='';document.getElementById('foodQty').value='';document.getElementById('foodDate').value='';renderFoods();}
+function removeFood(i){foods.splice(i,1);renderFoods();}
+document.getElementById('photo').addEventListener('change',e=>{let f=e.target.files[0];if(f){let im=document.getElementById('preview');im.src=URL.createObjectURL(f);im.style.display='block';}});
+function demoScan(){document.getElementById('scanResult').innerHTML='<div class="item-row"><b>🍅 Cà chua</b><span class="tag">Kết quả mẫu</span></div><div class="item-row"><b>🥚 Trứng</b><span class="tag">Kết quả mẫu</span></div><div class="item-row"><b>🥬 Rau xanh</b><span class="tag">Kết quả mẫu</span></div><p class="muted">Đây là dữ liệu minh họa, chưa phân tích ảnh thực tế.</p>';document.getElementById('addArea').innerHTML='<button class="primary" onclick="foods.push({name:\\'Cà chua\\',qty:\\'Theo ảnh mẫu\\',date:\\'\\'});renderFoods();showPage(\\'kitchen\\')">Thêm kết quả mẫu vào bếp</button>';}
+const recipes={egg:{title:'Trứng xào cà chua',emoji:'🍅',meta:'15 phút · 2 người',steps:['Rửa sạch cà chua và cắt thành miếng vừa ăn. Đập trứng vào bát rồi đánh đều.','Làm nóng chảo với một ít dầu ăn. Cho trứng vào đảo nhẹ đến khi vừa chín rồi lấy ra.','Cho cà chua vào chảo, đảo đến khi mềm. Nêm gia vị phù hợp.','Cho trứng trở lại chảo, đảo nhẹ cho hòa quyện. Kiểm tra độ chín và thưởng thức khi còn nóng.']},soup:{title:'Súp cà rốt rau xanh',emoji:'🥕',meta:'25 phút · 2 người',steps:['Rửa sạch cà rốt và rau xanh. Cắt cà rốt thành miếng nhỏ.','Đun sôi nước dùng hoặc nước lọc, cho cà rốt vào nấu đến khi mềm.','Thêm rau xanh đã sơ chế, nấu chín vừa tới.','Nêm gia vị phù hợp, tắt bếp và dùng khi còn nóng.']}};let current='egg',step=0;
+function openGuide(k){current=k;step=0;renderGuide();showPage('guide');}
+function renderGuide(){let r=recipes[current];document.getElementById('guideTitle').textContent=r.title;document.getElementById('guideEmoji').textContent=r.emoji;document.getElementById('guideMeta').textContent=r.meta;document.getElementById('steps').innerHTML=r.steps.map((s,i)=>`<div class="step" style="${i===step?'border:1px solid #9ab89e':''}"><div class="num">${i+1}</div><div>${s}</div></div>`).join('');document.getElementById('stepCount').textContent='Bước '+(step+1)+' / '+r.steps.length;}
+function stepMove(d){step=Math.max(0,Math.min(recipes[current].steps.length-1,step+d));renderGuide();}
+function renderExpiry(){let dated=foods.filter(f=>f.date);document.getElementById('expiryList').innerHTML=dated.length?dated.map(f=>`<div class="item-row"><b>${esc(f.name)}</b><span class="tag warn">${esc(f.date)}</span></div>`).join(''):'<p class="muted">Chưa có ngày hết hạn. Bạn có thể nhập ngày khi thêm nguyên liệu vào Bếp của tôi.</p>';}
+renderFoods();renderGuide();
+</script>
+</body></html>
